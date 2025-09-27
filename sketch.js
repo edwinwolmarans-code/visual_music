@@ -1,16 +1,20 @@
 var song;
 var button;
 
+function preload(){
+song = loadSound('sparky_-_Push.mp3');
+}
+
 function setup() {
   createCanvas(400, 400);
-  song = loadSound('sparky_-_Push.mp3', loaded);
+  // song = loadSound('sparky_-_Push.mp3');
   button = createButton('Play');
   button.mousePressed(togglePlay)
 }
 
-function loaded() {
-  song.play()
-}
+// function loaded() {
+//   song.play()
+// }
 
 function togglePlay(){
   if (!song.isPlaying()){
