@@ -9,15 +9,11 @@ song = loadSound('sparky_-_Push.mp3');
 
 function setup() {
   createCanvas(400, 400);
-  // song = loadSound('sparky_-_Push.mp3');
   button = createButton('Play');
-  button.mousePressed(togglePlay)
+  button.mousePressed(togglePlay);
+  angleMode("degrees");
   amp = new p5.Amplitude();
 }
-
-// function loaded() {
-//   song.play()
-// }
 
 function togglePlay(){
   if (!song.isPlaying()){
@@ -35,14 +31,18 @@ function draw() {
     volumeHistory.push(volume);
     stroke(255);
     noFill();
+
+    translate(width/2, height/2);
     beginShape();
-    for (var i = 0; i < volumeHistory.length; i++) {
-      var y = map(volumeHistory[i], 0, 1, height, 0);
-      vertex(i,y);
+    for (var i = 0; i < 360; i++) {
+      var r = map(volumeHistory[i], 0, 1, 30, 300);
+      var x = r * cos(i);
+      var y = r * sin(i);
+      vertex(x, y);
     }
     endShape();
 
-    if (volumeHistory.length > width) {
+    if (volumeHistory.length > 360) {
       volumeHistory.splice(0,1);
     }
 }
