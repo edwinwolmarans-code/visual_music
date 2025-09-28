@@ -8,7 +8,7 @@ song = loadSound('sparky_-_Push.mp3');
 }
 
 function setup() {
-  createCanvas(400, 400);
+  createCanvas(400, 400, WEBGL);
   colorMode(HSL);
   button = createButton('Play');
   button.mousePressed(togglePlay);
@@ -32,17 +32,19 @@ function draw() {
     volumeHistory.push(volume);
     var lineColour = 8
 
-    translate(width/2, height/2);
+    // translate(width/2, height/2);
     beginShape();
     for (var i = 0; i < 360; i++) {
-      var colorMix = map(volumeHistory[i], 0, 1, 10, 256); 
+      var colorMix = map(volumeHistory[i], 0, 1, 256, 8); 
       lineColour = colorMix;
       stroke(lineColour, 50, 50);
+      strokeWeight(2);
       noFill();
       var r = map(volumeHistory[i], 0, 1, 30, 300);
       var x = r * cos(i);
       var y = r * sin(i);
-      vertex(x, y);
+      var z = 5;
+      vertex(x, y, z);
     }
     endShape();
 
