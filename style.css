@@ -18,7 +18,7 @@ canvas {
 
 h1 {
   color: hsl(228 100% 100%);
-    font-family: "Notable", sans-serif;
+  font-family: "Notable", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
@@ -40,4 +40,12 @@ button {
 
 button:hover {
   background-color: hsl(228 60% 90%);
+}
+
+.Selector, label{
+  background-color: var(--primary-color);
+  color: hsl(220 100% 100%);
+  padding: 1rem;
+  font-family: "Roboto", sans-serif;
+  cursor: pointer;
 }
