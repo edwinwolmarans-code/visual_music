@@ -4,8 +4,8 @@ var amp;
 var volumeHistory = []
 
 function preload(){
-songOne = loadSound('sparky_-_Push.mp3');
-songTwo = loadSound('Javolenus_-_Here_We_Go_Again_Riff.mp3');
+songOne = loadSound('music/sparky_-_Push.mp3');
+songTwo = loadSound('music/Javolenus_-_Here_We_Go_Again_Riff.mp3');
 }
 
 function setup() {
