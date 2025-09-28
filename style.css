@@ -1,7 +1,15 @@
+:root {
+  --primary-color: hsl(237 74 8%);
+  --action-primary: hsl(229 97% 80%);
+}
+
 html, body {
   margin: 0;
-  padding: 0;
-  background-color: hsl(237 74 8%);
+  padding: 2rem;
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 canvas {
@@ -19,4 +27,17 @@ h1 {
   font-family: "Notable", sans-serif;
   font-weight: 400;
   font-style: normal;
+}
+
+button {
+  background-color: var(--action-primary);
+  color: hsl(253 100% 10%);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: 0.15rem solid var(--primary-color);
+}
+
+button:hover {
+  background-color: hsl(228 60% 90%);
 }

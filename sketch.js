@@ -9,12 +9,15 @@ songTwo = loadSound('music/Javolenus_-_Here_We_Go_Again_Riff.mp3');
 }
 
 function setup() {
-  createCanvas(400, 400, WEBGL);
+  createCanvas(500, 500, WEBGL);
   colorMode(HSL);
+  let buttonContainer = createDiv();
   buttonOne = createButton('Song One');
   buttonOne.mousePressed(togglePlayOne);
   buttonTwo = createButton('Song Two');
   buttonTwo.mousePressed(togglePlayTwo);
+  buttonContainer.child(buttonOne);
+  buttonContainer.child(buttonTwo);
   angleMode("degrees");
   amp = new p5.Amplitude();
 }
