@@ -2,6 +2,7 @@
 var amp;
 // var button;
 var volumeHistory = []
+var fft;
 
 function preload(){
 songOne = loadSound('music/sparky_-_Push.mp3');
@@ -9,7 +10,7 @@ songTwo = loadSound('music/Javolenus_-_Here_We_Go_Again_Riff.mp3');
 }
 
 function setup() {
-  createCanvas(500, 500, WEBGL);
+  createCanvas(500, 500);
   colorMode(HSL);
   let buttonContainer = createDiv();
   buttonOne = createButton('Song One');
@@ -20,6 +21,7 @@ function setup() {
   buttonContainer.child(buttonTwo);
   angleMode("degrees");
   amp = new p5.Amplitude();
+  fft = new p5.FFT();
 }
 
 function togglePlayOne(){
@@ -59,20 +61,44 @@ function draw() {
     volumeHistory.push(volume);
     var lineColour = 8
 
-    // translate(width/2, height/2);
-    beginShape();
-    for (var i = 0; i < 360; i++) {
-      var colorMix = map(volumeHistory[i], 0, 1, 256, 8); 
-      lineColour = colorMix;
-      stroke(lineColour, 50, 50);
+    translate(250, 250);
+
+    for (var t = -1; t <= 1; t += 2){
+      beginShape();
+
+        // circular line graph
+        // for (var i = 0; i < 360; i++) {
+          // var colorMix = map(volumeHistory[i], 0, 1, 256, 8); 
+          // lineColour = colorMix;
+          // stroke(lineColour, 50, 50);
+          // strokeWeight(2.5);
+        //   noFill();
+        //   var r = map(volumeHistory[i], 0, 1, 30, 300);
+        //   var x = r * cos(i);
+        //   var y = r * sin(i);
+        //   vertex(x, y);
+        // }
+
+        // wave graph
+      stroke(225);
       strokeWeight(2.5);
       noFill();
-      var r = map(volumeHistory[i], 0, 1, 30, 300);
-      var x = r * cos(i);
-      var y = r * sin(i);
-      vertex(x, y);
+      var wave = fft.waveform();
+
+      for (var i = 0; i <= 180; i++){
+        var index = floor(map(i, 0, width, 180, wave.length -1))
+        var r = map(wave[index], -1, 1, 50, 180)
+
+        var x = r * sin(i) * t;
+        var y = r * cos(i);
+        vertex(x, y)
+      }
+      endShape();
     }
-    endShape();
+  
+
+
+
 
     if (volumeHistory.length > 360) {
       volumeHistory.splice(0,1);
