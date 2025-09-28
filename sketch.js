@@ -1,6 +1,4 @@
-// var song;
 var amp;
-// var button;
 var volumeHistory = []
 var fft;
 var graphOption;
@@ -71,8 +69,7 @@ function draw() {
   volumeHistory.push(volume);
   var lineColour = 8
 
-  if (graph == 'line') {
-    for (var t = -1; t <= 1; t += 2){
+  if (graph === 'line') {
       beginShape();
         for (var i = 0; i < 360; i++) {
           var colorMix = map(volumeHistory[i], 0, 1, 256, 8); 
@@ -86,10 +83,12 @@ function draw() {
           vertex(x, y);
         };
       endShape();
-    };
-  } else {
-    // translate(250, 250);
 
+      if (volumeHistory.length > 360) {
+        volumeHistory.splice(0,1);
+      }
+
+  } else {
     for (var t = -1; t <= 1; t += 2){
       beginShape();
       stroke(225);
@@ -112,6 +111,3 @@ function draw() {
 
 }
 
-    if (volumeHistory.length > 360) {
-      volumeHistory.splice(0,1);
-    }
