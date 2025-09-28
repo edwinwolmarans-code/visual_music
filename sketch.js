@@ -4,27 +4,41 @@ var button;
 var volumeHistory = []
 
 function preload(){
-song = loadSound('sparky_-_Push.mp3');
+songOne = loadSound('sparky_-_Push.mp3');
+songTwo = loadSound('Javolenus_-_Here_We_Go_Again_Riff.mp3');
 }
 
 function setup() {
   createCanvas(400, 400, WEBGL);
   colorMode(HSL);
-  button = createButton('Play');
-  button.mousePressed(togglePlay);
+  buttonOne = createButton('Song One');
+  buttonOne.mousePressed(togglePlayOne);
+  buttonTwo = createButton('Song Two');
+  buttonTwo.mousePressed(togglePlayTwo);
   angleMode("degrees");
   amp = new p5.Amplitude();
 }
 
-function togglePlay(){
-  if (!song.isPlaying()){
-    song.play();
-    button.html("Pause");
+function togglePlayOne(){
+  if (!songOne.isPlaying()){
+    songOne.play();
+    buttonOne.html("Pause");
   } else {
-    song.pause();
-    button.html("Play");
+    songOne.pause();
+    buttonOne.html("Song One");
   }
 }
+
+function togglePlayTwo(){
+  if (!songTwo.isPlaying()){
+    songTwo.play();
+    buttonTwo.html("Pause");
+  } else {
+    songTwo.pause();
+    buttonTwo.html("Song Two");
+  }
+}
+
 
 function draw() {
     background(237, 74, 8);
@@ -38,13 +52,12 @@ function draw() {
       var colorMix = map(volumeHistory[i], 0, 1, 256, 8); 
       lineColour = colorMix;
       stroke(lineColour, 50, 50);
-      strokeWeight(2);
+      strokeWeight(2.5);
       noFill();
       var r = map(volumeHistory[i], 0, 1, 30, 300);
       var x = r * cos(i);
       var y = r * sin(i);
-      var z = 5;
-      vertex(x, y, z);
+      vertex(x, y);
     }
     endShape();
 
