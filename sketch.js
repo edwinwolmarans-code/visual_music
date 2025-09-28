@@ -1,6 +1,6 @@
-var song;
+// var song;
 var amp;
-var button;
+// var button;
 var volumeHistory = []
 
 function preload(){
@@ -20,7 +20,12 @@ function setup() {
 }
 
 function togglePlayOne(){
-  if (!songOne.isPlaying()){
+  if (!songOne.isPlaying() && songTwo.isPlaying()) {
+    songTwo.stop();
+    songOne.play();
+    buttonOne.html("Pause");
+    buttonTwo.html("Song Two");
+  } else if (!songOne.isPlaying()){
     songOne.play();
     buttonOne.html("Pause");
   } else {
@@ -30,7 +35,12 @@ function togglePlayOne(){
 }
 
 function togglePlayTwo(){
-  if (!songTwo.isPlaying()){
+  if (!songTwo.isPlaying() && songOne.isPlaying()){
+    songOne.stop();
+    songTwo.play();
+    buttonTwo.html("Pause");
+    buttonOne.html("Song One");
+  } else if (!songTwo.isPlaying()){
     songTwo.play();
     buttonTwo.html("Pause");
   } else {
