@@ -111,3 +111,4 @@ function draw() {
 
 }
 
+// TO DO: Restart visualisation when next song is chosen
